@@ -1,0 +1,231 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#A80000;--red-dark:#800000}
+.wrap{display:flex;min-height:600px;background:var(--color-background-tertiary);font-family:var(--font-sans)}
+.sidebar{width:210px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;flex-shrink:0}
+.brand{padding:18px 14px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.brand-icon{width:38px;height:38px;background:var(--red);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-name{font-size:16px;font-weight:500;color:var(--red)}
+.brand-sub{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.08em;margin-top:1px}
+nav{padding:10px 8px;flex:1;display:flex;flex-direction:column;gap:2px}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:var(--border-radius-md);font-size:13px;font-weight:400;color:var(--color-text-secondary);cursor:pointer;border:none;background:transparent;width:100%;text-align:left;transition:background 0.15s}
+.ni:hover{background:var(--color-background-secondary)}
+.ni.active{background:var(--red);color:#fff}
+.ni svg{width:14px;height:14px;flex-shrink:0}
+.main{flex:1;overflow-y:auto;padding:24px 24px 60px}
+.page{display:none}
+.page.active{display:block;animation:fi 0.2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+h2{font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:18px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px;border-left:3px solid var(--red)}
+.sc-l{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px}
+.sc-v{font-size:22px;font-weight:500}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:18px}
+.fl{margin-bottom:13px}
+.fl label{display:block;font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:4px}
+.fl input{width:100%;padding:8px 11px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;font-family:var(--font-sans);background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;transition:border-color 0.15s}
+.fl input:focus{border-color:var(--red);background:var(--color-background-primary)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.calc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:11px 13px;margin-bottom:14px}
+.calc .cl{font-size:11px;color:var(--color-text-secondary)}
+.calc .cv{font-size:22px;font-weight:500}
+.bp{background:var(--red);color:#fff;border:none;border-radius:var(--border-radius-md);padding:9px 18px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-sans);transition:background 0.15s;display:inline-flex;align-items:center;gap:6px}
+.bp:hover{background:var(--red-dark)}
+.bp:disabled{opacity:0.5;cursor:not-allowed}
+.bs{background:transparent;color:var(--red);border:0.5px solid var(--red);border-radius:var(--border-radius-md);padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-sans);transition:background 0.15s}
+.bs:hover{background:rgba(168,0,0,0.06)}
+.ri{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.ri:last-child{border-bottom:none}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:8px 11px;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.05em;border-bottom:0.5px solid var(--color-border-tertiary)}
+td{padding:10px 11px;font-size:13px;border-bottom:0.5px solid var(--color-border-tertiary)}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.bg2{background:#ECFDF5;color:#065F46}.br2{background:#FEF2F2;color:#991B1B}.by2{background:#FFFBEB;color:#92400E}
+.nr{display:grid;grid-template-columns:1fr 55px 85px 30px;gap:7px;margin-bottom:7px;align-items:center}
+.nr input{padding:7px 9px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;font-family:var(--font-sans);background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;width:100%}
+.nr input:focus{border-color:var(--red)}
+.rmb{background:#FEF2F2;border:none;border-radius:6px;cursor:pointer;color:#991B1B;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.rcpt{font-family:'Courier New',monospace;font-size:12px;line-height:1.5;max-width:320px;margin:0 auto;color:var(--color-text-primary)}
+.rcpt-h{text-align:center;padding-bottom:8px;border-bottom:2px solid var(--color-border-primary);margin-bottom:8px}
+.rcpt-sep{border:none;border-top:1px dashed var(--color-border-secondary);margin:8px 0}
+.rcpt-row{display:flex;justify-content:space-between;margin-bottom:2px;font-size:11px}
+.rcpt-tot{display:flex;justify-content:space-between;font-weight:700;font-size:13px;background:var(--color-background-secondary);padding:5px 4px;border-radius:3px;margin-top:4px}
+.rcpt-foot{text-align:center;font-size:10px;color:var(--color-text-secondary);margin-top:10px}
+.dbtn{background:transparent;border:none;cursor:pointer;color:#991B1B;padding:3px;border-radius:5px;display:inline-flex}
+.dbtn:hover{background:#FEF2F2}
+.frow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+.frow .fl{margin-bottom:0}
+.frow .fl input{width:auto}
+.tb{position:fixed;bottom:18px;right:18px;z-index:100;display:flex;flex-direction:column;gap:6px}
+.t{background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);padding:10px 16px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;animation:su 0.2s ease;box-shadow:0 2px 8px rgba(0,0,0,0.08);font-family:var(--font-sans)}
+.t.err{background:#FEF2F2;color:#991B1B;border-color:#FECACA}
+@keyframes su{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:580px){.sidebar{display:none}.main{padding:14px 12px 70px}h2{font-size:17px}}
+</style>
+
+<div class="wrap">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 100 100" width="22" height="22" fill="white"><ellipse cx="30" cy="55" rx="12" ry="18"/><ellipse cx="50" cy="45" rx="10" ry="22"/><ellipse cx="70" cy="55" rx="12" ry="18"/><circle cx="30" cy="32" r="5"/><circle cx="50" cy="20" r="5"/><circle cx="70" cy="32" r="5"/></svg>
+    </div>
+    <div><div class="brand-name">BAMEVET</div><div class="brand-sub">Veterinário</div></div>
+  </div>
+  <nav>
+    <button class="ni active" onclick="nav('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Painel</button>
+    <button class="ni" onclick="nav('entrada',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Entrada</button>
+    <button class="ni" onclick="nav('saida',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>Saída</button>
+    <button class="ni" onclick="nav('nota',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>Nota Fiscal</button>
+    <button class="ni" onclick="nav('produtos',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Produtos</button>
+    <button class="ni" onclick="nav('relatorio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Relatório</button>
+  </nav>
+  <div style="padding:10px 14px;border-top:0.5px solid var(--color-border-tertiary);font-size:10px;color:var(--color-text-secondary)">© 2025 BAMEVET</div>
+</aside>
+
+<main class="main">
+
+  <div id="pg-dashboard" class="page active">
+    <h2>Painel de controle</h2>
+    <div id="dash-date" style="font-size:12px;color:var(--color-text-secondary);margin-top:-14px;margin-bottom:16px"></div>
+    <div class="sg">
+      <div class="sc"><div class="sc-l">Total entradas</div><div class="sc-v" id="s-entrada" style="color:#065F46">R$ 0,00</div></div>
+      <div class="sc"><div class="sc-l">Total saídas</div><div class="sc-v" id="s-saida" style="color:#991B1B">R$ 0,00</div></div>
+      <div class="sc"><div class="sc-l">Lucro líquido</div><div class="sc-v" id="s-lucro">R$ 0,00</div></div>
+      <div class="sc"><div class="sc-l">Produtos</div><div class="sc-v" id="s-prods" style="color:var(--color-text-primary)">0</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px">Últimas transações</div>
+      <div id="recent-list"><span style="font-size:13px;color:var(--color-text-secondary)">Nenhuma transação registrada.</span></div>
+    </div>
+    <div style="margin-top:10px;text-align:right">
+      <button class="bs" id="reset-btn" onclick="tryReset()" style="font-size:11px;padding:5px 12px">↺ Resetar dados</button>
+    </div>
+  </div>
+
+  <div id="pg-entrada" class="page">
+    <h2>Registrar entrada</h2>
+    <div class="card" style="max-width:460px">
+      <div class="fl"><label>Nome do produto</label><input id="e-prod" placeholder="Ex: Ração Premium 15kg"></div>
+      <div class="r2">
+        <div class="fl"><label>Quantidade</label><input id="e-qty" type="number" min="1" placeholder="0" oninput="calcE()"></div>
+        <div class="fl"><label>Valor unitário (R$)</label><input id="e-price" type="number" step="0.01" min="0" placeholder="0,00" oninput="calcE()"></div>
+      </div>
+      <div class="calc"><div class="cl">Total calculado</div><div class="cv" id="e-total" style="color:#065F46">R$ 0,00</div></div>
+      <button class="bp" onclick="saveEntrada()">+ Registrar entrada</button>
+    </div>
+  </div>
+
+  <div id="pg-saida" class="page">
+    <h2>Registrar saída</h2>
+    <div class="card" style="max-width:460px">
+      <div class="fl"><label>Motivo</label><input id="s-motivo" placeholder="Ex: Compra de estoque, aluguel..."></div>
+      <div class="fl"><label>Valor (R$)</label><input id="s-valor" type="number" step="0.01" min="0" placeholder="0,00"></div>
+      <button class="bp" onclick="saveSaida()">− Registrar saída</button>
+    </div>
+  </div>
+
+  <div id="pg-nota" class="page">
+    <h2>Nota fiscal</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start">
+      <div class="card">
+        <div class="fl"><label>Nome do cliente</label><input id="n-cliente" placeholder="Nome completo"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+          <span style="font-size:12px;font-weight:500;color:var(--color-text-secondary)">Produtos</span>
+          <button class="bs" onclick="addNI()">+ Adicionar</button>
+        </div>
+        <div id="nota-items"></div>
+        <div class="calc" style="margin-top:10px"><div class="cl">Total da nota</div><div class="cv" id="n-total" style="color:var(--red)">R$ 0,00</div></div>
+        <button class="bp" onclick="gerarNota()">Gerar nota fiscal</button>
+      </div>
+      <div id="nota-preview-wrap" style="display:none">
+        <div class="card" id="nota-preview-box" style="padding:22px"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+          <input id="wpp-num" placeholder="WhatsApp (55119...)" style="flex:1;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;font-family:var(--font-sans);background:var(--color-background-secondary);color:var(--color-text-primary);outline:none;min-width:160px">
+          <button class="bp" onclick="sendWpp()" style="background:#25D366;font-size:12px;padding:8px 14px">Enviar WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pg-produtos" class="page">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2 style="margin-bottom:0">Controle de produtos</h2>
+      <button class="bp" onclick="togglePF()" style="font-size:12px;padding:8px 14px">+ Novo produto</button>
+    </div>
+    <div id="prod-form-wrap" class="card" style="max-width:460px;margin-bottom:14px;display:none">
+      <div class="r2">
+        <div class="fl"><label>Nome</label><input id="p-name" placeholder="Nome do produto"></div>
+        <div class="fl"><label>Quantidade</label><input id="p-stock" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="fl"><label>Preço unitário (R$)</label><input id="p-price" type="number" step="0.01" min="0" placeholder="0,00"></div>
+      <button class="bp" onclick="saveProd()" style="font-size:12px">Salvar produto</button>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table><thead><tr><th>Produto</th><th>Estoque</th><th>Preço unit.</th><th>Status</th><th></th></tr></thead>
+      <tbody id="prod-tbody"><tr><td colspan="5" style="text-align:center;color:var(--color-text-secondary);padding:22px">Nenhum produto cadastrado.</td></tr></tbody></table>
+    </div>
+  </div>
+
+  <div id="pg-relatorio" class="page">
+    <h2>Relatório financeiro</h2>
+    <div class="card" style="margin-bottom:14px">
+      <div class="frow">
+        <div class="fl"><label>Data início</label><input id="f-start" type="date"></div>
+        <div class="fl"><label>Data fim</label><input id="f-end" type="date"></div>
+        <button class="bp" onclick="applyF()" style="font-size:12px">Filtrar</button>
+        <button class="bs" onclick="clearF()" style="font-size:12px">Limpar</button>
+      </div>
+    </div>
+    <div class="sg" style="margin-bottom:14px">
+      <div class="sc"><div class="sc-l">Entradas</div><div class="sc-v" id="r-entrada" style="color:#065F46">R$ 0,00</div></div>
+      <div class="sc"><div class="sc-l">Saídas</div><div class="sc-v" id="r-saida" style="color:#991B1B">R$ 0,00</div></div>
+      <div class="sc"><div class="sc-l">Lucro líquido</div><div class="sc-v" id="r-lucro">R$ 0,00</div></div>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th>Valor</th><th></th></tr></thead>
+      <tbody id="rel-tbody"><tr><td colspan="5" style="text-align:center;color:var(--color-text-secondary);padding:22px">Nenhuma transação encontrada.</td></tr></tbody></table>
+    </div>
+  </div>
+
+</main>
+</div>
+<div class="tb" id="toast-box"></div>
+
+<script>
+let D=[],fS=null,fE=null,nI=[{p:'',q:1,v:0}],lastN=null,resetPending=false;
+function gid(){return'_'+Math.random().toString(36).slice(2,9)}
+function fmt(v){return'R$ '+(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function fdt(iso){if(!iso)return'';const d=new Date(iso);return d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function save(){try{localStorage.setItem('bvd2',JSON.stringify(D))}catch(e){}}
+function load(){try{const x=localStorage.getItem('bvd2');if(x)D=JSON.parse(x)}catch(e){}refresh()}
+function toast(msg,err=false){const b=document.getElementById('toast-box');const t=document.createElement('div');t.className='t'+(err?' err':'');t.textContent=msg;b.appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity 0.3s';setTimeout(()=>t.remove(),300)},3000)}
+function nav(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('pg-'+p).classList.add('active');document.querySelectorAll('.ni').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function refresh(){dash();prods();rel()}
+function calcE(){const q=parseFloat(document.getElementById('e-qty').value)||0,p=parseFloat(document.getElementById('e-price').value)||0;document.getElementById('e-total').textContent=fmt(q*p)}
+function saveEntrada(){const pr=document.getElementById('e-prod').value.trim(),q=parseFloat(document.getElementById('e-qty').value)||0,p=parseFloat(document.getElementById('e-price').value)||0;if(!pr||!q||!p){toast('Preencha todos os campos.',true);return}D.push({id:gid(),type:'entrada',product_name:pr,quantity:q,unit_price:p,total:q*p,description:pr,created_at:new Date().toISOString()});save();refresh();toast('Entrada registrada!');['e-prod','e-qty','e-price'].forEach(x=>document.getElementById(x).value='');document.getElementById('e-total').textContent='R$ 0,00'}
+function saveSaida(){const m=document.getElementById('s-motivo').value.trim(),v=parseFloat(document.getElementById('s-valor').value)||0;if(!m||!v){toast('Preencha todos os campos.',true);return}D.push({id:gid(),type:'saida',product_name:'',total:v,description:m,created_at:new Date().toISOString()});save();refresh();toast('Saída registrada!');['s-motivo','s-valor'].forEach(x=>document.getElementById(x).value='')}
+function addNI(){nI.push({p:'',q:1,v:0});rnI()}
+function rmNI(i){nI.splice(i,1);if(!nI.length)nI.push({p:'',q:1,v:0});rnI()}
+function upNI(i,f,val){nI[i][f]=f==='p'?val:parseFloat(val)||0;cNT()}
+function cNT(){document.getElementById('n-total').textContent=fmt(nI.reduce((s,x)=>s+x.q*x.v,0))}
+function rnI(){const c=document.getElementById('nota-items');c.innerHTML='';nI.forEach((item,i)=>{const d=document.createElement('div');d.className='nr';d.innerHTML=`<input placeholder="Produto" value="${item.p}" oninput="upNI(${i},'p',this.value)"><input type="number" min="1" placeholder="Qtd" value="${item.q}" oninput="upNI(${i},'q',this.value)"><input type="number" step="0.01" min="0" placeholder="R$" value="${item.v||''}" oninput="upNI(${i},'v',this.value)"><button class="rmb" onclick="rmNI(${i})">×</button>`;c.appendChild(d)});cNT()}
+function gerarNota(){const cli=document.getElementById('n-cliente').value.trim();if(!cli){toast('Informe o nome do cliente.',true);return}const valid=nI.filter(x=>x.p&&x.q>0&&x.v>0);if(!valid.length){toast('Adicione pelo menos um produto.',true);return}const total=valid.reduce((s,x)=>s+x.q*x.v,0),now=new Date().toISOString(),nid=Math.random().toString(36).slice(2,10).toUpperCase();D.push({id:gid(),type:'nota',total,description:'Nota - '+cli,client_name:cli,items_json:JSON.stringify(valid),created_at:now});D.push({id:gid(),type:'entrada',product_name:'Venda - '+cli,total,description:'Venda - '+cli,created_at:now});valid.forEach(item=>{const pd=D.find(d=>d.type==='produto'&&d.product_name.toLowerCase()===item.p.toLowerCase());if(pd)pd.stock=Math.max(0,(pd.stock||0)-item.q)});save();refresh();toast('Nota gerada!');lastN={cli,items:valid,total,date:now,nid};renderNP();document.getElementById('n-cliente').value='';nI=[{p:'',q:1,v:0}];rnI()}
+function renderNP(){const n=lastN,d=new Date(n.date),dateBR=d.toLocaleDateString('pt-BR'),time=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('nota-preview-box').innerHTML=`<div class="rcpt"><div class="rcpt-h"><div style="font-size:14px;font-weight:700">BAMEVET</div><div style="font-size:10px;color:var(--color-text-secondary)">COMPROVANTE DE VENDA</div></div><div style="font-size:11px;line-height:1.7"><div><b>CLIENTE:</b> ${n.cli}</div><div><b>DATA:</b> ${dateBR} ${time}</div><div><b>Nº:</b> ${n.nid}</div></div><hr class="rcpt-sep"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:10px;border-bottom:0.5px solid var(--color-border-secondary);padding-bottom:4px;margin-bottom:6px"><span>PRODUTO</span><span>QTD / UNIT / TOTAL</span></div>${n.items.map(it=>`<div class="rcpt-row"><span>${it.p}</span><span>${it.q} × ${fmt(it.v)} = ${fmt(it.q*it.v)}</span></div>`).join('')}<hr class="rcpt-sep"><div class="rcpt-row"><span>SUBTOTAL</span><span>${fmt(n.total)}</span></div><div class="rcpt-tot"><span>TOTAL</span><span>${fmt(n.total)}</span></div><div class="rcpt-foot"><div>Compra realizada com sucesso</div><div>Obrigado pela preferência!</div></div></div>`;document.getElementById('nota-preview-wrap').style.display='block'}
+function sendWpp(){if(!lastN){toast('Gere uma nota fiscal primeiro.',true);return}const phone=document.getElementById('wpp-num').value.replace(/\D/g,'');if(!phone){toast('Insira o número do WhatsApp.',true);return}const n=lastN;let msg=`*BAMEVET - Nota Fiscal*\n\nCliente: ${n.cli}\nData: ${fdt(n.date)}\n\nProdutos:\n`;n.items.forEach(it=>{msg+=`• ${it.p} x${it.q} = ${fmt(it.q*it.v)}\n`});msg+=`\nTotal: ${fmt(n.total)}\n\nObrigado pela preferência!`;window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank')}
+function togglePF(){const w=document.getElementById('prod-form-wrap');w.style.display=w.style.display==='none'?'block':'none'}
+function saveProd(){const name=document.getElementById('p-name').value.trim(),stock=parseInt(document.getElementById('p-stock').value)||0,price=parseFloat(document.getElementById('p-price').value)||0;if(!name){toast('Informe o nome do produto.',true);return}D.push({id:gid(),type:'produto',product_name:name,stock,unit_price:price,created_at:new Date().toISOString()});save();refresh();toast('Produto cadastrado!');['p-name','p-stock','p-price'].forEach(x=>document.getElementById(x).value='');document.getElementById('prod-form-wrap').style.display='none'}
+function delProd(id){D=D.filter(d=>d.id!==id);save();refresh();toast('Produto removido!')}
+function delTx(id){D=D.filter(d=>d.id!==id);save();refresh();toast('Transação removida!')}
+function prods(){const ps=D.filter(d=>d.type==='produto');document.getElementById('s-prods').textContent=ps.length;const tb=document.getElementById('prod-tbody');if(!ps.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--color-text-secondary);padding:22px">Nenhum produto cadastrado.</td></tr>';return}tb.innerHTML=ps.map(p=>{const st=p.stock<=0?'<span class="badge br2">Sem estoque</span>':p.stock<=5?'<span class="badge by2">Baixo</span>':'<span class="badge bg2">Disponível</span>';return`<tr><td style="font-weight:500">${p.product_name}</td><td>${p.stock}</td><td>${fmt(p.unit_price)}</td><td>${st}</td><td><button class="dbtn" onclick="delProd('${p.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button></td></tr>`}).join('')}
+function dash(){const en=D.filter(d=>d.type==='entrada'),sa=D.filter(d=>d.type==='saida'),tI=en.reduce((s,d)=>s+(d.total||0),0),tO=sa.reduce((s,d)=>s+(d.total||0),0);document.getElementById('s-entrada').textContent=fmt(tI);document.getElementById('s-saida').textContent=fmt(tO);const liq=tI-tO,lEl=document.getElementById('s-lucro');lEl.textContent=fmt(liq);lEl.style.color=liq>=0?'#065F46':'#991B1B';const recent=[...D].filter(d=>['entrada','saida','nota'].includes(d.type)).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5);const rc=document.getElementById('recent-list');if(!recent.length){rc.innerHTML='<span style="font-size:13px;color:var(--color-text-secondary)">Nenhuma transação registrada.</span>';return}rc.innerHTML=recent.map(d=>{const co=d.type==='entrada'?'#065F46':d.type==='saida'?'#991B1B':'var(--red)',sign=d.type==='saida'?'−':'+';return`<div class="ri"><div><div style="font-weight:500;font-size:13px">${d.description||d.product_name||'Nota'}</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:1px">${fdt(d.created_at)}</div></div><span style="font-weight:500;color:${co}">${sign}${fmt(d.total)}</span></div>`}).join('');document.getElementById('dash-date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+function applyF(){fS=document.getElementById('f-start').value||null;fE=document.getElementById('f-end').value||null;rel()}
+function clearF(){fS=null;fE=null;document.getElementById('f-start').value='';document.getElementById('f-end').value='';rel()}
+function rel(){let f=D.filter(d=>d.type==='entrada'||d.type==='saida');if(fS)f=f.filter(d=>new Date(d.created_at)>=new Date(fS));if(fE)f=f.filter(d=>new Date(d.created_at)<=new Date(fE+'T23:59:59'));const tI=f.filter(d=>d.type==='entrada').reduce((s,d)=>s+(d.total||0),0),tO=f.filter(d=>d.type==='saida').reduce((s,d)=>s+(d.total||0),0);document.getElementById('r-entrada').textContent=fmt(tI);document.getElementById('r-saida').textContent=fmt(tO);const liq=tI-tO,le=document.getElementById('r-lucro');le.textContent=fmt(liq);le.style.color=liq>=0?'#065F46':'#991B1B';const tb=document.getElementById('rel-tbody'),sorted=[...f].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));if(!sorted.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--color-text-secondary);padding:22px">Nenhuma transação encontrada.</td></tr>';return}tb.innerHTML=sorted.map(d=>{const badge=d.type==='entrada'?'<span class="badge bg2">Entrada</span>':'<span class="badge br2">Saída</span>',co=d.type==='entrada'?'#065F46':'#991B1B',sign=d.type==='saida'?'−':'';return`<tr><td>${fdt(d.created_at)}</td><td>${badge}</td><td>${d.description||d.product_name}</td><td style="font-weight:500;color:${co}">${sign}${fmt(d.total)}</td><td><button class="dbtn" onclick="delTx('${d.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></button></td></tr>`}).join('')}
+let resetTm=null;
+function tryReset(){const btn=document.getElementById('reset-btn');if(!resetPending){resetPending=true;btn.style.color='#991B1B';btn.style.borderColor='#991B1B';btn.textContent='Confirmar limpeza';resetTm=setTimeout(()=>{resetPending=false;btn.style.color='';btn.style.borderColor='';btn.textContent='↺ Resetar dados'},3500);return}clearTimeout(resetTm);resetPending=false;D=[];save();refresh();btn.style.color='';btn.style.borderColor='';btn.textContent='↺ Resetar dados';toast('Todos os dados foram removidos!')}
+document.getElementById('dash-date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+rnI();load();
+</script>
